@@ -165,6 +165,7 @@ function handleQuoteForm(form) {
 
   const rfqNumber = `RFQ-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
   clearCartStorage();
+  renderQuoteCart();
   form.outerHTML = `<div class="notice"><strong>${escapeHtml(rfqNumber)} received.</strong><br>Thank you. This demo stores the inquiry locally; connect email or CRM delivery in the next backend phase.</div>`;
 }
 
