@@ -812,20 +812,6 @@ ${renderCtaBand({
   });
 }
 
-function expectedRoutes() {
-  const uniqueRoutes = [...new Set(routes)];
-
-  if (uniqueRoutes.length !== routes.length) {
-    throw new Error("Duplicate routes detected during build.");
-  }
-
-  if (routes.length !== 36) {
-    throw new Error(`Expected 36 routes, built ${routes.length}.`);
-  }
-
-  return uniqueRoutes;
-}
-
 await rm(outDir, { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });
 
@@ -860,10 +846,19 @@ await writePage("/request-quote/", renderQuotePage());
 await writePage("/contact/", renderContactPage());
 await writePage("/about/", renderAboutPage());
 
-const sitemapRoutes = expectedRoutes();
+const uniqueRoutes = [...new Set(routes)].sort();
+
+if (uniqueRoutes.length !== routes.length) {
+  throw new Error("Duplicate routes detected during build.");
+}
+
+if (uniqueRoutes.length !== 36) {
+  throw new Error(`Expected 36 routes, built ${uniqueRoutes.length}.`);
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapRoutes.map((route) => `  <url><loc>${escapeHtml(pageUrl(route))}</loc></url>`).join("\n")}
+${uniqueRoutes.map((route) => `  <url><loc>${escapeHtml(pageUrl(route))}</loc></url>`).join("\n")}
 </urlset>
 `;
 
@@ -876,4 +871,4 @@ Sitemap: ${site.baseUrl}/sitemap.xml
 `
 );
 
-console.log(`Built ${routes.length} routes to dist/`);
+console.log(`Built ${uniqueRoutes.length} routes to dist/`);
