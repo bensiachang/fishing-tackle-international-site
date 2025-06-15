@@ -1,5 +1,17 @@
 import { site } from "../data/site.js";
 
+const imageGlyphs = {
+  rod: "|/",
+  reel: "@",
+  lure: "<>",
+  line: "O",
+  hook: "J",
+  terminal: "+",
+  box: "[]",
+  accessory: "*",
+  combo: "#"
+};
+
 export function escapeHtml(value = "") {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -125,4 +137,45 @@ export function renderCtaBand({
   <p>${escapeHtml(copy)}</p>
   <a class="button" href="${escapeHtml(href)}">${escapeHtml(label)}</a>
 </section>`;
+}
+
+export function renderProductCard(product, category) {
+  const href = `/products/${product.categorySlug}/${product.slug}/`;
+  const categoryName = category?.name || product.categorySlug || "Fishing tackle";
+  const glyph = imageGlyphs[product.image] || imageGlyphs.accessory;
+  const featuredTag = product.featured ? `<span class="badge">Featured</span>` : "";
+
+  return `<article class="product-card">
+  <a class="product-art" href="${escapeHtml(href)}" aria-label="${escapeHtml(product.name)}">${escapeHtml(glyph)}</a>
+  <div class="product-body">
+    <div class="tag-list">
+      <span class="tag">${escapeHtml(categoryName)}</span>
+      ${featuredTag}
+    </div>
+    <h3><a href="${escapeHtml(href)}">${escapeHtml(product.name)}</a></h3>
+    <p>${escapeHtml(product.shortDescription)}</p>
+    <p class="muted"><strong>MOQ:</strong> ${escapeHtml(product.moq)}</p>
+    <p class="muted"><strong>OEM:</strong> ${escapeHtml(product.oemOptions)}</p>
+    <div class="actions">
+      <a class="button secondary" href="${escapeHtml(href)}">Details</a>
+      <button class="button" type="button" data-add-product data-product-id="${escapeHtml(product.id)}" data-product-name="${escapeHtml(product.name)}" data-product-category="${escapeHtml(categoryName)}" data-product-moq="${escapeHtml(product.moq)}">Add to RFQ</button>
+    </div>
+  </div>
+</article>`;
+}
+
+export function renderGuideCard(guide) {
+  const href = `/guides/${guide.slug}/`;
+  const keywordTags = (guide.keywords || [])
+    .map((keyword) => `<span class="tag">${escapeHtml(keyword)}</span>`)
+    .join("");
+
+  return `<article class="guide-card">
+  <h3><a href="${escapeHtml(href)}">${escapeHtml(guide.title)}</a></h3>
+  <p>${escapeHtml(guide.description)}</p>
+  <div class="tag-list">${keywordTags}</div>
+  <div class="actions">
+    <a class="button secondary" href="${escapeHtml(href)}">Read Guide</a>
+  </div>
+</article>`;
 }
