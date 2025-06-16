@@ -1,12 +1,11 @@
 {
-  "name": "fishing-tackle-international-site",
+  "name": "b2b-fishing-tackle-site",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "start": "python -m http.server 8080",
-    "check": "node --check src/data.js && node --check src/store.js && node --check src/app.js"
-  },
-  "devDependencies": {
-    "vercel": "^54.9.1"
+    "build": "node scripts/build.js",
+    "verify": "node scripts/verify.js",
+    "serve": "npx serve dist"
   }
 }
