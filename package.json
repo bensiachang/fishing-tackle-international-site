@@ -1,0 +1,9 @@
+{
+  "name": "fishing-tackle-international-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "check": "node --check src/data.js && node --check src/store.js && node --check src/app.js"
+  }
+}
