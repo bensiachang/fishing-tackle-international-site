@@ -5,5 +5,8 @@
   "scripts": {
     "start": "python -m http.server 8080",
     "check": "node --check src/data.js && node --check src/store.js && node --check src/app.js"
+  },
+  "devDependencies": {
+    "vercel": "^54.9.1"
   }
 }
